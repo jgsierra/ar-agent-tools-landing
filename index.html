@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AR Agent Tools — pay-per-call APIs for AI agents</title>
+  <meta name="description" content="Pay-per-call APIs for AI agents, starting with Argentine tax document OCR. Powered by the x402 protocol.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow">x402-native API catalog</p>
+      <h1>AR Agent Tools</h1>
+      <p class="tagline">Pay-per-call APIs for AI agents, starting with Argentine tax paperwork.</p>
+      <p class="hero-links">
+        <a href="https://x402.org" target="_blank" rel="noopener">New to x402?</a>
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="catalog" aria-labelledby="catalog-heading">
+      <h2 id="catalog-heading">Argentine Fiscal Documents</h2>
+      <div class="table-scroll">
+        <table class="catalog-table">
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Description</th>
+              <th>Price</th>
+              <th>Endpoint</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="tool-name">IVA Tax Return OCR</td>
+              <td>Extracts tax periods, output VAT (débito fiscal) and input VAT (crédito fiscal) from Argentine IVA tax return PDFs (F.2002 / F.731 / F.810).</td>
+              <td class="price">$0.02 <span class="asset">USDC · Base</span></td>
+              <td class="endpoint"><code>POST /api/ddjj-iva/extraer</code></td>
+              <td><span class="badge">🚧 Coming soon</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="how-it-works" aria-labelledby="how-it-works-heading">
+      <h2 id="how-it-works-heading">How x402 works here</h2>
+      <ol class="steps">
+        <li>Call the endpoint with no payment attached.</li>
+        <li>Get back <code>HTTP 402 Payment Required</code> with a signable payment requirement.</li>
+        <li>Sign and pay in USDC on Base with an x402-compatible client, then resend the request with the <code>X-PAYMENT</code> header.</li>
+        <li>Get your result back immediately — no accounts, no API keys, no subscriptions.</li>
+      </ol>
+    </section>
+
+    <section id="example" aria-labelledby="example-heading">
+      <h2 id="example-heading">Example request</h2>
+      <div class="code-block">
+        <button class="copy-btn" type="button" data-copy-target="curl-example">Copy</button>
+        <pre id="curl-example"><code># Example URL — this service is not deployed publicly yet, swap in the real host once live
+curl -X POST "https://api.example.com/api/ddjj-iva/extraer?cuit=20111111112" \
+  -F "pdf=@declaracion.pdf" \
+  -H "X-PAYMENT: &lt;signed-payment-payload&gt;"</code></pre>
+      </div>
+    </section>
+
+    <section id="roadmap" aria-labelledby="roadmap-heading">
+      <h2 id="roadmap-heading" class="visually-hidden">Roadmap</h2>
+      <p class="callout">🛣️ Free trial calls with no wallet required are on the roadmap — not available yet.</p>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <p>© 2026 AR Agent Tools. Contact info coming soon.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
