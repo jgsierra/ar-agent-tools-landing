@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AR Agent Tools — Live Demo</title>
+  <meta name="description" content="Watch an AI agent receive a PDF, decide to use the IVA Tax Return OCR tool, pay over x402, and get a real result back.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <header class="hero demo-hero">
+    <div class="wrap demo-hero-inner">
+      <div>
+        <p class="eyebrow">Live demo</p>
+        <h1>Watch the agent buy &amp; use the tool</h1>
+        <p class="tagline">Upload a real PDF. The agent decides to use IVA Tax Return OCR, "pays" over x402, and calls the real service.</p>
+        <p class="hero-links"><a href="index.html">&larr; Back to catalog</a></p>
+      </div>
+      <div class="mode-switcher">
+        <button class="gear-btn" type="button" id="gear-btn" aria-haspopup="true" aria-expanded="false" aria-label="Mode settings">⚙️</button>
+        <div class="mode-menu" id="mode-menu" hidden>
+          <button type="button" class="mode-option" data-mode="demo" aria-pressed="true">Demo</button>
+          <button type="button" class="mode-option" data-mode="production" aria-pressed="false">Production</button>
+        </div>
+        <span class="mode-badge" id="mode-badge">DEMO MODE</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap demo-grid">
+    <section class="panel ask-panel" aria-labelledby="ask-heading">
+      <h2 id="ask-heading">Ask the agent</h2>
+      <form id="ask-form">
+        <label class="field">
+          <span>PDF (IVA tax return)</span>
+          <input type="file" id="pdf-input" accept="application/pdf" required>
+        </label>
+        <label class="field">
+          <span>CUIT</span>
+          <input type="text" id="cuit-input" placeholder="20111111112" required>
+        </label>
+        <button type="submit" id="send-btn">Send to agent</button>
+      </form>
+
+      <div id="agent-log" class="agent-log" aria-live="polite"></div>
+
+      <div id="result-panel" class="result-panel" hidden></div>
+    </section>
+
+    <aside class="panel side-panel">
+      <div class="wallets-block">
+        <h2>Wallets <span class="badge-simulated">simulated</span></h2>
+        <div class="wallet-row">
+          <span class="wallet-dot buyer">&minus;</span>
+          <div>
+            <div class="wallet-label">BUYER · PAYS</div>
+            <div class="wallet-addr">0x8f3a...b21c</div>
+          </div>
+          <div class="wallet-amount" id="buyer-amount">120.00 USDC</div>
+        </div>
+        <div class="wallet-row">
+          <span class="wallet-dot seller">+</span>
+          <div>
+            <div class="wallet-label">SELLER · RECEIVES</div>
+            <div class="wallet-addr">0x193e...3852</div>
+          </div>
+          <div class="wallet-amount" id="seller-amount">4.30 USDC</div>
+        </div>
+      </div>
+
+      <div class="payments-block">
+        <h2>x402 payments</h2>
+        <div id="payments-log" class="payments-log">
+          <p class="payments-empty">No payments yet.</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="wrap">
+    <p>© 2026 AR Agent Tools. Contact info coming soon.</p>
+  </footer>
+
+  <script src="demo.js"></script>
+</body>
+</html>
